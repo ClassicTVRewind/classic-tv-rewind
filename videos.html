@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Rewind | Classic TV Rewind</title>
+<meta name="description" content="Tune in to the Classic TV Rewind video collection.">
+<link rel="canonical" href="https://tvstrans.online/videos.html">
+<meta name="theme-color" content="#651F2B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.video-intro{max-width:720px;margin:2.5rem auto 1.5rem;text-align:center}
+.video-intro h1{font-size:clamp(2.2rem,5vw,3.5rem);color:var(--burg);margin-bottom:.5rem}
+.video-intro p{color:var(--muted)}
+.rewind-stage{max-width:940px;margin:2rem auto 3rem;padding:clamp(1rem,3vw,2rem);background:linear-gradient(145deg,#7b3a26 0%,#51251f 48%,#2d1916 100%);border:8px ridge #a77b45;border-radius:34px;box-shadow:inset 0 0 0 3px #291815,0 20px 35px #29181555}
+.tv-crown{height:13px;margin:-.8rem auto 1.2rem;width:28%;border-radius:50%;background:linear-gradient(#d2ae72,#754b2c);box-shadow:0 3px 5px #160d0b}
+.tv-body{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:clamp(1rem,2.5vw,2rem);align-items:center}
+.tv-bezel{background:linear-gradient(145deg,#1c1715,#49342b 45%,#171210);padding:clamp(12px,2vw,22px);border-radius:28px;box-shadow:inset 0 0 0 3px #92704b,0 7px 15px #140c0b}
+.tv-glass{position:relative;aspect-ratio:1/1;overflow:hidden;background:#080808;border:8px solid #0b0b0b;border-radius:18px;box-shadow:inset 0 0 24px #000,0 0 0 2px #7a6a58}
+.tv-glass video{display:block;width:100%;height:100%;object-fit:contain;background:#050505}
+.tv-glass:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:10px;background:linear-gradient(135deg,#ffffff12,transparent 28%,transparent 75%,#ffffff08)}
+.tv-side{color:#e9d7b5;text-align:center;padding:.5rem}
+.tv-brand{font:700 1.25rem var(--serif);letter-spacing:.12em;color:#d8b77d;text-shadow:0 1px 2px #000;margin:.2rem 0 1.1rem}
+.tv-brand small{display:block;font:italic .68rem var(--serif);letter-spacing:.08em;color:#c3a77d;margin-top:.2rem}
+.tuner-label{font:700 .68rem var(--sans);letter-spacing:.18em;color:#d5bd98;margin:.7rem 0}
+.channel-knob{width:76px;height:76px;margin:.3rem auto .5rem;border-radius:50%;border:5px solid #6f4c2e;background:repeating-conic-gradient(from 0deg,#d2b17a 0 8deg,#987044 8deg 17deg);box-shadow:inset 0 0 0 5px #3c281d,0 4px 8px #120b08;display:grid;place-items:center;cursor:pointer;transition:transform .25s}
+.channel-knob span{width:39px;height:39px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6cb96,#9c7442 65%,#4d3320);border:2px solid #4a3020;box-shadow:0 2px 3px #130b08;position:relative}
+.channel-knob span:after{content:"";position:absolute;left:17px;top:4px;width:4px;height:13px;border-radius:3px;background:#3a281d}
+.channel-knob:focus-visible,.tv-button:focus-visible,.sound-button:focus-visible{outline:3px solid #f2d79f;outline-offset:4px}
+.channel-readout{font:700 1rem var(--sans);letter-spacing:.15em;color:#f4e6cb;background:#211a16;border:1px solid #9c774a;border-radius:4px;padding:.35rem .6rem;display:inline-block;min-width:95px}
+.tv-buttons{display:flex;justify-content:center;gap:.55rem;margin:1rem 0}
+.tv-button,.sound-button{border:1px solid #b18a52;background:linear-gradient(#8c6741,#50331f);color:#f8e8c9;border-radius:5px;padding:.55rem .7rem;font:700 .78rem var(--sans);cursor:pointer;box-shadow:0 2px 0 #24170f}
+.tv-button:hover,.sound-button:hover{filter:brightness(1.18)}
+.tv-speaker{height:44px;width:100%;max-width:145px;margin:1rem auto .5rem;border-radius:6px;background:repeating-linear-gradient(0deg,#1c1411 0 3px,#9b7950 3px 4px,#332119 4px 7px);border:2px solid #795632;opacity:.9}
+.tv-caption{max-width:940px;margin:1rem auto 0;display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+.tv-caption h2{font-size:1.45rem;color:var(--burg);margin:0}
+.tv-caption p{margin:.25rem 0;color:var(--muted)}
+.channel-list{max-width:940px;margin:2rem auto 3rem}
+.channel-list h2{font-size:1.7rem;color:var(--burg);border-bottom:3px double var(--gold);padding-bottom:.7rem}
+.channel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.channel-card{border:1px solid var(--beige);background:#fffaf1;padding:.65rem;text-align:left;cursor:pointer;color:var(--char);font:inherit}
+.channel-card[aria-current=true]{outline:3px solid var(--gold);border-color:var(--burg)}
+.channel-card .thumb{aspect-ratio:1;background:#211a16;display:grid;place-items:center;color:#e8d4b0;font:700 1.2rem var(--serif);margin-bottom:.5rem}
+.channel-card b{display:block;font:700 .95rem var(--serif)}
+.channel-card small{color:var(--muted)}
+@media(max-width:680px){.tv-body{grid-template-columns:1fr}.tv-side{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.2rem .8rem}.tv-brand{grid-column:1/-1;margin:.1rem}.tuner-label{margin:.2rem}.channel-knob{width:65px;height:65px;margin:.2rem auto}.channel-knob span{width:34px;height:34px}.channel-knob span:after{left:14px}.channel-readout{min-width:80px}.tv-buttons{margin:.3rem}.tv-speaker{height:30px;margin:.3rem auto}.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.channel-knob{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap mast-in">
+<a class="logo" href="index.html" aria-label="Classic TV Rewind home"><svg viewBox="0 0 48 40" width="44" height="36" aria-hidden="true"><path d="M17 8 24 1M31 8 24 1" stroke="#B08A4A" stroke-width="2" fill="none"/><rect x="3" y="8" width="42" height="29" rx="6" fill="#651F2B"/><rect x="8" y="13" width="26" height="19" rx="5" fill="#F7F1E7"/><circle cx="40" cy="18" r="2.2" fill="#B08A4A"/><circle cx="40" cy="26" r="2.2" fill="#B08A4A"/></svg><span><b>Classic TV Rewind</b><i>The Golden Age of Television, Revisited.</i></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Primary"><ul><li><a href="index.html">Home</a></li><li><a href="categories/i-love-lucy.html">I Love Lucy</a></li><li><a href="categories/classic-sitcoms.html">Classic Sitcoms</a></li><li><a href="categories/tv-history.html">TV History</a></li><li><a href="categories/character-stories.html">Character Stories</a></li><li><a href="categories/trivia.html">Trivia</a></li><li><a href="videos.html" aria-current="page">Videos</a></li><li><a href="about.html">About</a></li></ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="video-intro"><p class="kicker">Tune in to the archives</p><h1>Video Rewind</h1><p>Take a seat, turn the dial and enjoy a little television nostalgia.</p></section>
+<section class="rewind-stage" aria-label="Interactive vintage television video player">
+<div class="tv-crown"></div>
+<div class="tv-body">
+<div class="tv-bezel"><div class="tv-glass"><video id="rewind-video" autoplay muted playsinline preload="metadata"></video></div></div>
+<aside class="tv-side">
+<div class="tv-brand">CLASSIC TV<small>REWIND • MODEL 1955</small></div>
+<div><div class="tuner-label">CHANNEL SELECTOR</div><button class="channel-knob" id="channel-knob" type="button" aria-label="Turn to next channel"><span></span></button><div class="channel-readout" id="channel-readout">CH 01</div></div>
+<div><div class="tuner-label">CONTROLS</div><div class="tv-buttons"><button class="tv-button" id="previous-video" type="button" aria-label="Previous channel">◀</button><button class="tv-button" id="next-video" type="button" aria-label="Next channel">▶</button></div><button class="sound-button" id="sound-toggle" type="button" aria-pressed="false">SOUND OFF</button><div class="tv-speaker" aria-hidden="true"></div></div>
+</aside>
+</div>
+</section>
+<section class="tv-caption" aria-live="polite"><div><h2 id="video-title">Channel 01</h2><p id="video-description">Now showing on Classic TV Rewind</p></div><p id="playback-status" class="meta">AUTOPLAY • MUTED</p></section>
+<section class="channel-list"><h2>Choose a channel</h2><div class="channel-grid" id="channel-grid">
+<button class="channel-card" type="button" data-channel="0" aria-current="true"><span class="thumb">01</span><b>Rewind Channel 01</b><small>Original video</small></button>
+<button class="channel-card" type="button" data-channel="1"><span class="thumb">02</span><b>Rewind Channel 02</b><small>Original video</small></button>
+<button class="channel-card" type="button" data-channel="2"><span class="thumb">03</span><b>Rewind Channel 03</b><small>Original video</small></button>
+<button class="channel-card" type="button" data-channel="3"><span class="thumb">04</span><b>Rewind Channel 04</b><small>Original video</small></button>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap legal">© <span id="yr"></span> Classic TV Rewind. An independent classic television publication.</div></footer>
+<script>
+(function(){
+var files=['assets/videos/rewind-01.mp4','assets/videos/rewind-02.mp4','assets/videos/rewind-03.mp4','assets/videos/rewind-04.mp4'];
+var titles=['Rewind Channel 01','Rewind Channel 02','Rewind Channel 03','Rewind Channel 04'];
+var descriptions=['Original video from the Classic TV Rewind collection.','Original video from the Classic TV Rewind collection.','Original video from the Classic TV Rewind collection.','Original video from the Classic TV Rewind collection.'];
+var video=document.getElementById('rewind-video'),index=0,muted=true;
+var title=document.getElementById('video-title'),desc=document.getElementById('video-description'),readout=document.getElementById('channel-readout'),status=document.getElementById('playback-status'),knob=document.getElementById('channel-knob'),sound=document.getElementById('sound-toggle');
+function playChannel(next){
+ index=(next+files.length)%files.length;
+ video.src=files[index];video.muted=muted;video.load();
+ title.textContent=titles[index];desc.textContent=descriptions[index];readout.textContent='CH '+String(index+1).padStart(2,'0');
+ document.querySelectorAll('.channel-card').forEach(function(card,i){if(i===index)card.setAttribute('aria-current','true');else card.removeAttribute('aria-current')});
+ status.textContent='AUTOPLAY • '+(muted?'MUTED':'SOUND ON');
+ var promise=video.play();if(promise&&promise.catch)promise.catch(function(){status.textContent='PRESS PLAY TO START';});
+}
+document.getElementById('previous-video').addEventListener('click',function(){playChannel(index-1)});
+document.getElementById('next-video').addEventListener('click',function(){playChannel(index+1)});
+knob.addEventListener('click',function(){knob.style.transform='rotate('+(index+1)*90+'deg)';playChannel(index+1)});
+document.querySelectorAll('.channel-card').forEach(function(card){card.addEventListener('click',function(){playChannel(Number(card.dataset.channel))})});
+video.addEventListener('ended',function(){playChannel(index+1)});
+sound.addEventListener('click',function(){muted=!muted;video.muted=muted;sound.textContent=muted?'SOUND OFF':'SOUND ON';sound.setAttribute('aria-pressed',String(!muted));status.textContent=muted?'AUTOPLAY • MUTED':'SOUND ON'});
+video.addEventListener('play',function(){status.textContent=muted?'PLAYING • MUTED':'PLAYING • SOUND ON'});
+video.addEventListener('error',function(){status.textContent='VIDEO FILE NOT FOUND — UPLOAD THE 4 MP4 FILES'});
+var menu=document.querySelector('.menu-btn'),nav=document.getElementById('site-nav');
+if(menu&&nav){menu.addEventListener('click',function(){var open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')})})}
+var year=document.getElementById('yr');if(year)year.textContent=new Date().getFullYear();
+playChannel(0);
+})();
+</script>
+</body></html>
