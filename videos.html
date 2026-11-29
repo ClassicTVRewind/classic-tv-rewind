@@ -64,7 +64,7 @@
 <aside class="tv-side">
 <div class="tv-brand">CLASSIC TV<small>REWIND • MODEL 1955</small></div>
 <div><div class="tuner-label">CHANNEL SELECTOR</div><button class="channel-knob" id="channel-knob" type="button" aria-label="Turn to next channel"><span></span></button><div class="channel-readout" id="channel-readout">CH 01</div></div>
-<div><div class="tuner-label">CONTROLS</div><div class="tv-buttons"><button class="tv-button" id="previous-video" type="button" aria-label="Previous channel">◀</button><button class="tv-button" id="next-video" type="button" aria-label="Next channel">▶</button></div><button class="sound-button" id="sound-toggle" type="button" aria-pressed="false">SOUND OFF</button><div class="tv-speaker" aria-hidden="true"></div></div>
+<div><div class="tuner-label">CONTROLS</div><div class="tv-buttons"><button class="tv-button" id="previous-video" type="button" aria-label="Previous channel">◀</button><button class="tv-button" id="play-pause" type="button" aria-label="Pause video">Ⅱ</button><button class="tv-button" id="next-video" type="button" aria-label="Next channel">▶</button></div><button class="sound-button" id="sound-toggle" type="button" aria-pressed="false">SOUND OFF</button><div class="tv-speaker" aria-hidden="true"></div></div>
 </aside>
 </div>
 </section>
@@ -83,6 +83,7 @@ var files=['rewind-01.mp4.mp4','rewind-02.mp4.mp4','rewind-03.mp4.mp4','rewind-0
 var titles=['Rewind Channel 01','Rewind Channel 02','Rewind Channel 03','Rewind Channel 04'];
 var descriptions=['Original video from the Classic TV Rewind collection.','Original video from the Classic TV Rewind collection.','Original video from the Classic TV Rewind collection.','Original video from the Classic TV Rewind collection.'];
 var video=document.getElementById('rewind-video'),index=0,muted=true;
+var playPause=document.getElementById('play-pause');
 var title=document.getElementById('video-title'),desc=document.getElementById('video-description'),readout=document.getElementById('channel-readout'),status=document.getElementById('playback-status'),knob=document.getElementById('channel-knob'),sound=document.getElementById('sound-toggle');
 function playChannel(next){
  index=(next+files.length)%files.length;
@@ -93,6 +94,9 @@ function playChannel(next){
  var promise=video.play();if(promise&&promise.catch)promise.catch(function(){status.textContent='PRESS PLAY TO START';});
 }
 document.getElementById('previous-video').addEventListener('click',function(){playChannel(index-1)});
+playPause.addEventListener('click',function(){if(video.paused){var p=video.play();if(p&&p.catch)p.catch(function(){status.textContent='PRESS PLAY TO START'});}else{video.pause();}});
+video.addEventListener('play',function(){playPause.textContent='Ⅱ';playPause.setAttribute('aria-label','Pause video');});
+video.addEventListener('pause',function(){playPause.textContent='▶';playPause.setAttribute('aria-label','Play video');status.textContent='PAUSED';});
 document.getElementById('next-video').addEventListener('click',function(){playChannel(index+1)});
 knob.addEventListener('click',function(){knob.style.transform='rotate('+(index+1)*90+'deg)';playChannel(index+1)});
 document.querySelectorAll('.channel-card').forEach(function(card){card.addEventListener('click',function(){playChannel(Number(card.dataset.channel))})});
