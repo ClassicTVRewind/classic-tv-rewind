@@ -47,6 +47,74 @@
 .channel-card small{color:var(--muted)}
 @media(max-width:680px){.tv-body{grid-template-columns:1fr}.tv-side{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.2rem .8rem}.tv-brand{grid-column:1/-1;margin:.1rem}.tuner-label{margin:.2rem}.channel-knob{width:65px;height:65px;margin:.2rem auto}.channel-knob span{width:34px;height:34px}.channel-knob span:after{left:14px}.channel-readout{min-width:80px}.tv-buttons{margin:.3rem}.tv-speaker{height:30px;margin:.3rem auto}.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.channel-knob{transition:none}}
+
+/* Sculpted mid-century console cabinet */
+.rewind-stage{
+ position:relative;isolation:isolate;
+ background:
+  linear-gradient(115deg,rgba(255,255,255,.16),transparent 17%,transparent 78%,rgba(0,0,0,.22)),
+  repeating-linear-gradient(4deg,rgba(255,218,166,.045) 0 2px,transparent 2px 9px),
+  linear-gradient(145deg,#9b5836 0%,#6e3828 24%,#48251e 72%,#281714 100%);
+ border:10px ridge #c49a60;border-radius:38px;
+ box-shadow:inset 0 3px 5px rgba(255,238,200,.45),inset 0 -12px 22px rgba(0,0,0,.38),
+  0 7px 0 #3b2118,0 13px 0 #b28a51,0 24px 0 #4a271c,
+  0 38px 55px -22px rgba(28,15,10,.72);
+ transform:perspective(1200px) rotateX(1deg);
+ transition:transform .3s,box-shadow .3s;
+}
+.rewind-stage:before{
+ content:"";position:absolute;inset:9px;border:2px solid rgba(255,221,164,.24);
+ border-radius:27px;pointer-events:none;z-index:-1;
+ box-shadow:inset 0 0 18px rgba(0,0,0,.18);
+}
+.rewind-stage:after{
+ content:"";position:absolute;left:8%;right:8%;bottom:-17px;height:17px;
+ border-radius:0 0 15px 15px;
+ background:linear-gradient(180deg,#8b5b35,#3d2118);
+ box-shadow:0 8px 13px rgba(0,0,0,.25);z-index:-2;
+}
+.rewind-stage:hover{transform:perspective(1200px) translateY(-3px) rotateX(0);box-shadow:inset 0 3px 5px rgba(255,238,200,.45),inset 0 -12px 22px rgba(0,0,0,.38),0 7px 0 #3b2118,0 13px 0 #b28a51,0 24px 0 #4a271c,0 44px 60px -22px rgba(28,15,10,.78)}
+.tv-crown{height:16px;width:30%;background:linear-gradient(180deg,#f0d49b 0%,#a97942 45%,#59351f 100%);border:1px solid #4b2d1b;box-shadow:inset 0 2px 2px #fff5d2,0 4px 0 #3e2419,0 7px 9px #160d0b}
+.tv-body{position:relative}
+.tv-bezel{
+ background:linear-gradient(145deg,#71513a 0%,#2b201a 20%,#514034 48%,#171210 100%);
+ padding:clamp(14px,2.2vw,24px);border:3px solid #b58a55;border-radius:31px;
+ box-shadow:inset 0 2px 3px rgba(255,240,205,.38),inset 0 -7px 12px rgba(0,0,0,.55),
+  0 5px 0 #20130e,0 10px 18px rgba(0,0,0,.48),0 0 0 4px rgba(30,18,13,.65);
+}
+.tv-glass{
+ border:9px solid #17110e;border-radius:23px;
+ box-shadow:inset 0 0 0 2px #6d5a46,inset 0 0 32px #000,0 0 0 3px #c2a174,0 5px 9px rgba(0,0,0,.55);
+}
+.tv-glass:after{background:linear-gradient(132deg,rgba(255,255,255,.2),rgba(255,255,255,.035) 18%,transparent 42%,transparent 78%,rgba(255,255,255,.07));}
+.tv-side{
+ background:linear-gradient(145deg,rgba(255,230,184,.13),rgba(0,0,0,.18));
+ border:1px solid rgba(226,190,130,.25);border-radius:18px;padding:1rem .7rem;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 12px rgba(0,0,0,.18);
+}
+.tv-brand{font-size:1.35rem;text-shadow:0 2px 0 #29160f,0 4px 7px #000}
+.channel-knob{
+ border:5px solid #c19a61;
+ background:repeating-conic-gradient(from 0deg,#f0d49b 0 8deg,#a47743 8deg 17deg);
+ box-shadow:inset 0 0 0 5px #4a2d1c,inset 0 2px 4px rgba(255,255,255,.6),0 5px 0 #24150f,0 8px 12px rgba(0,0,0,.55);
+}
+.channel-knob span{box-shadow:inset 0 2px 3px rgba(255,255,255,.65),0 3px 5px #130b08}
+.channel-readout{box-shadow:inset 0 2px 6px #000,0 2px 0 rgba(255,225,175,.16);text-shadow:0 0 7px #f3d69b}
+.tv-button,.sound-button{
+ background:linear-gradient(180deg,#bd9560 0%,#79502e 48%,#422719 100%);
+ border:1px solid #e0bd83;box-shadow:inset 0 1px 1px rgba(255,255,255,.38),0 4px 0 #29170f,0 7px 9px rgba(0,0,0,.3);
+ transition:transform .16s,filter .16s,box-shadow .16s;
+}
+.tv-button:hover,.sound-button:hover{filter:brightness(1.2);transform:translateY(-2px);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 6px 0 #29170f,0 10px 12px rgba(0,0,0,.32)}
+.tv-button:active,.sound-button:active{transform:translateY(2px);box-shadow:0 1px 0 #29170f}
+.tv-speaker{height:50px;max-width:155px;border:3px solid #a77b45;background:repeating-linear-gradient(0deg,#17100d 0 3px,#d0aa70 3px 4px,#3b281b 4px 7px);box-shadow:inset 0 2px 5px #000,0 3px 0 #2a170f,0 5px 8px #0005}
+.channel-card{border-radius:9px;border:1px solid #d5c1a2;background:linear-gradient(145deg,#fffdf8,#f0e2cd);box-shadow:0 4px 0 rgba(101,31,43,.10),0 10px 20px -15px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s}
+.channel-card:hover{transform:translateY(-5px);box-shadow:0 6px 0 rgba(101,31,43,.12),0 16px 24px -15px rgba(0,0,0,.48)}
+.channel-card[aria-current=true]{outline:3px solid var(--gold);outline-offset:2px;transform:translateY(-2px)}
+.channel-card .thumb{border-radius:5px;box-shadow:inset 0 0 0 2px #b18a52,0 3px 7px rgba(0,0,0,.2)}
+@media(max-width:680px){.rewind-stage{border-width:7px;border-radius:25px;transform:none}.rewind-stage:hover{transform:none}.tv-bezel{border-radius:23px}.tv-side{background:rgba(0,0,0,.12)}}
+@media(prefers-reduced-motion:reduce){.rewind-stage,.tv-button,.sound-button,.channel-card{transition:none!important}}
+
 </style>
 </head>
 <body>
