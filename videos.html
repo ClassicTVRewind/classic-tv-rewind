@@ -143,16 +143,17 @@
 <button class="channel-card" type="button" data-channel="1"><span class="thumb"><video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true"></video></span><b>The Kitchen Conversation</b><small>By the refrigerator</small></button>
 <button class="channel-card" type="button" data-channel="2"><span class="thumb"><video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true"></video></span><b>A Kitchen Surprise</b><small>A lively exchange</small></button>
 <button class="channel-card" type="button" data-channel="3"><span class="thumb"><video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true"></video></span><b>A Playful Kitchen Moment</b><small>Lucy and a seated guest</small></button>
+<button class="channel-card" type="button" data-channel="4"><span class="thumb"><video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true"></video></span><b>Lucy’s Pregnancy Moment</b><small>I Love Lucy moment</small></button>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap legal">© <span id="yr"></span> Classic TV Rewind. An independent classic television publication.</div></footer>
 <script>
 (function(){
-var files=['rewind-01.mp4.mp4','rewind-02.mp4.mp4','rewind-03.mp4.mp4','rewind-04.mp4.mp4'];
-var titles=['Lucy’s Striped Pajamas','The Kitchen Conversation','A Kitchen Surprise','A Playful Kitchen Moment'];
-var descriptions=['Lucy appears in her striped pajamas while a friend sits at the kitchen counter.','A funny exchange unfolds beside the refrigerator.','Lucy makes her way across the kitchen as the conversation continues.','A playful moment unfolds as Lucy leans over a seated man.'];
+var files=['rewind-01.mp4.mp4','rewind-02.mp4.mp4','rewind-03.mp4.mp4','rewind-04.mp4.mp4','lucy-pregnant-1x1-v2 (1).mp4'];
+var titles=['Lucy’s Striped Pajamas','The Kitchen Conversation','A Kitchen Surprise','A Playful Kitchen Moment','Lucy’s Pregnancy Moment'];
+var descriptions=['Lucy appears in her striped pajamas while a friend sits at the kitchen counter.','A funny exchange unfolds beside the refrigerator.','Lucy makes her way across the kitchen as the conversation continues.','A playful moment unfolds as Lucy leans over a seated man.','A memorable moment from Lucy’s pregnancy storyline.'];
 var video=document.getElementById('rewind-video'),index=0,muted=true;
-var thumbFiles=['rewind-01.mp4.mp4','rewind-02.mp4.mp4','rewind-03.mp4.mp4','rewind-04.mp4.mp4'];
+var thumbFiles=['rewind-01.mp4.mp4','rewind-02.mp4.mp4','rewind-03.mp4.mp4','rewind-04.mp4.mp4','lucy-pregnant-1x1-v2 (1).mp4'];
 document.querySelectorAll('.channel-card .thumb-video').forEach(function(thumb,i){thumb.src=thumbFiles[i];thumb.addEventListener('loadedmetadata',function(){thumb.currentTime=Math.min(1,thumb.duration/4);});});
 var playPause=document.getElementById('play-pause');
 var title=document.getElementById('video-title'),desc=document.getElementById('video-description'),readout=document.getElementById('channel-readout'),status=document.getElementById('playback-status'),knob=document.getElementById('channel-knob'),sound=document.getElementById('sound-toggle');
