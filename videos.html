@@ -42,6 +42,7 @@
 .channel-card{border:1px solid var(--beige);background:#fffaf1;padding:.65rem;text-align:left;cursor:pointer;color:var(--char);font:inherit}
 .channel-card[aria-current=true]{outline:3px solid var(--gold);border-color:var(--burg)}
 .channel-card .thumb{aspect-ratio:1;background:#211a16;display:grid;place-items:center;color:#e8d4b0;font:700 1.2rem var(--serif);margin-bottom:.5rem}
+.channel-card .thumb{overflow:hidden;padding:0}.channel-card .thumb-video{display:block;width:100%;height:100%;object-fit:contain;background:#080808}
 .channel-card b{display:block;font:700 .95rem var(--serif)}
 .channel-card small{color:var(--muted)}
 @media(max-width:680px){.tv-body{grid-template-columns:1fr}.tv-side{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.2rem .8rem}.tv-brand{grid-column:1/-1;margin:.1rem}.tuner-label{margin:.2rem}.channel-knob{width:65px;height:65px;margin:.2rem auto}.channel-knob span{width:34px;height:34px}.channel-knob span:after{left:14px}.channel-readout{min-width:80px}.tv-buttons{margin:.3rem}.tv-speaker{height:30px;margin:.3rem auto}.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -70,10 +71,10 @@
 </section>
 <section class="tv-caption" aria-live="polite"><div><h2 id="video-title">Channel 01</h2><p id="video-description">Now showing on Classic TV Rewind</p></div><p id="playback-status" class="meta">AUTOPLAY • MUTED</p></section>
 <section class="channel-list"><h2>Choose a channel</h2><div class="channel-grid" id="channel-grid">
-<button class="channel-card" type="button" data-channel="0" aria-current="true"><span class="thumb">01</span><b>Lucy’s Striped Pajamas</b><small>Kitchen scene</small></button>
-<button class="channel-card" type="button" data-channel="1"><span class="thumb">02</span><b>The Kitchen Conversation</b><small>By the refrigerator</small></button>
-<button class="channel-card" type="button" data-channel="2"><span class="thumb">03</span><b>A Kitchen Surprise</b><small>A lively exchange</small></button>
-<button class="channel-card" type="button" data-channel="3"><span class="thumb">04</span><b>A Playful Kitchen Moment</b><small>Lucy and a seated guest</small></button>
+<button class="channel-card" type="button" data-channel="0" aria-current="true"><span class="thumb"><video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true"></video></span><b>Lucy’s Striped Pajamas</b><small>Kitchen scene</small></button>
+<button class="channel-card" type="button" data-channel="1"><span class="thumb"><video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true"></video></span><b>The Kitchen Conversation</b><small>By the refrigerator</small></button>
+<button class="channel-card" type="button" data-channel="2"><span class="thumb"><video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true"></video></span><b>A Kitchen Surprise</b><small>A lively exchange</small></button>
+<button class="channel-card" type="button" data-channel="3"><span class="thumb"><video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true"></video></span><b>A Playful Kitchen Moment</b><small>Lucy and a seated guest</small></button>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap legal">© <span id="yr"></span> Classic TV Rewind. An independent classic television publication.</div></footer>
@@ -83,6 +84,8 @@ var files=['rewind-01.mp4.mp4','rewind-02.mp4.mp4','rewind-03.mp4.mp4','rewind-0
 var titles=['Lucy’s Striped Pajamas','The Kitchen Conversation','A Kitchen Surprise','A Playful Kitchen Moment'];
 var descriptions=['Lucy appears in her striped pajamas while a friend sits at the kitchen counter.','A funny exchange unfolds beside the refrigerator.','Lucy makes her way across the kitchen as the conversation continues.','A playful moment unfolds as Lucy leans over a seated man.'];
 var video=document.getElementById('rewind-video'),index=0,muted=true;
+var thumbFiles=['rewind-01.mp4.mp4','rewind-02.mp4.mp4','rewind-03.mp4.mp4','rewind-04.mp4.mp4'];
+document.querySelectorAll('.channel-card .thumb-video').forEach(function(thumb,i){thumb.src=thumbFiles[i];thumb.addEventListener('loadedmetadata',function(){thumb.currentTime=Math.min(1,thumb.duration/4);});});
 var playPause=document.getElementById('play-pause');
 var title=document.getElementById('video-title'),desc=document.getElementById('video-description'),readout=document.getElementById('channel-readout'),status=document.getElementById('playback-status'),knob=document.getElementById('channel-knob'),sound=document.getElementById('sound-toggle');
 function playChannel(next){
