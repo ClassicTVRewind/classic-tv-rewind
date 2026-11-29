@@ -70,18 +70,18 @@
 </section>
 <section class="tv-caption" aria-live="polite"><div><h2 id="video-title">Channel 01</h2><p id="video-description">Now showing on Classic TV Rewind</p></div><p id="playback-status" class="meta">AUTOPLAY • MUTED</p></section>
 <section class="channel-list"><h2>Choose a channel</h2><div class="channel-grid" id="channel-grid">
-<button class="channel-card" type="button" data-channel="0" aria-current="true"><span class="thumb">01</span><b>Rewind Channel 01</b><small>Original video</small></button>
-<button class="channel-card" type="button" data-channel="1"><span class="thumb">02</span><b>Rewind Channel 02</b><small>Original video</small></button>
-<button class="channel-card" type="button" data-channel="2"><span class="thumb">03</span><b>Rewind Channel 03</b><small>Original video</small></button>
-<button class="channel-card" type="button" data-channel="3"><span class="thumb">04</span><b>Rewind Channel 04</b><small>Original video</small></button>
+<button class="channel-card" type="button" data-channel="0" aria-current="true"><span class="thumb">01</span><b>Lucy’s Striped Pajamas</b><small>Kitchen scene</small></button>
+<button class="channel-card" type="button" data-channel="1"><span class="thumb">02</span><b>The Kitchen Conversation</b><small>By the refrigerator</small></button>
+<button class="channel-card" type="button" data-channel="2"><span class="thumb">03</span><b>A Kitchen Surprise</b><small>A lively exchange</small></button>
+<button class="channel-card" type="button" data-channel="3"><span class="thumb">04</span><b>A Playful Kitchen Moment</b><small>Lucy and a seated guest</small></button>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap legal">© <span id="yr"></span> Classic TV Rewind. An independent classic television publication.</div></footer>
 <script>
 (function(){
 var files=['rewind-01.mp4.mp4','rewind-02.mp4.mp4','rewind-03.mp4.mp4','rewind-04.mp4.mp4'];
-var titles=['Rewind Channel 01','Rewind Channel 02','Rewind Channel 03','Rewind Channel 04'];
-var descriptions=['Original video from the Classic TV Rewind collection.','Original video from the Classic TV Rewind collection.','Original video from the Classic TV Rewind collection.','Original video from the Classic TV Rewind collection.'];
+var titles=['Lucy’s Striped Pajamas','The Kitchen Conversation','A Kitchen Surprise','A Playful Kitchen Moment'];
+var descriptions=['Lucy appears in her striped pajamas while a friend sits at the kitchen counter.','A funny exchange unfolds beside the refrigerator.','Lucy makes her way across the kitchen as the conversation continues.','A playful moment unfolds as Lucy leans over a seated man.'];
 var video=document.getElementById('rewind-video'),index=0,muted=true;
 var playPause=document.getElementById('play-pause');
 var title=document.getElementById('video-title'),desc=document.getElementById('video-description'),readout=document.getElementById('channel-readout'),status=document.getElementById('playback-status'),knob=document.getElementById('channel-knob'),sound=document.getElementById('sound-toggle');
